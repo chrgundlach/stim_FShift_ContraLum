@@ -1,4 +1,4 @@
-function [] = pres_feedback_withspace(responses,p,ps, key,RDK)
+function [] = pres_feedback_withspaceNEW(responses,p,ps, key,RDK)
 %PRES_FEEDBACK calculate and display feedback for previous block
 %   Returns Percentage hit, false alarms, and reaction time
 
@@ -15,7 +15,7 @@ summ.hits = sum(cell2mat(cellfun(@(x) strcmpi(x,'hit'),{responses.event_response
 summ.misses = sum(cell2mat(cellfun(@(x) strcmpi(x,'miss'),{responses.event_response_type},'UniformOutput',false)));
 summ.CR = sum(cell2mat(cellfun(@(x) strcmpi(x,'CR'),{responses.event_response_type},'UniformOutput',false)));
 summ.FA_proper = sum(cell2mat(cellfun(@(x) strcmpi(x,'FA_proper'),{responses.event_response_type},'UniformOutput',false)));
-summ.FA = sum(cell2mat(cellfun(@(x) strcmpi(x,'FA'),{responses.event_response_type},'UniformOutput',false)));
+summ.FA = sum(cell2mat(cellfun(@(x) strcmpi(x,'FA'),{responses.button_presses_type},'UniformOutput',false)));
 summ.RT_mean = nanmean(cell2mat(arrayfun(@(x,y) x(y), cell2mat({responses.event_response_RT}),...
     cell2mat(cellfun(@(x) strcmpi(x,'hit'),{responses.event_response_type},'UniformOutput',false)),'UniformOutput',false)));
 summ.RT_std = nanstd(cell2mat(arrayfun(@(x,y) x(y), cell2mat({responses.event_response_RT}),...
@@ -38,7 +38,7 @@ for i_con = 1:2
     summ.FA_proper(1+i_con) = sum(cell2mat(cellfun(@(x,y) strcmpi(x,'FA_proper') & repmat((y==i_con),size(x)),...
         {responses.event_response_type},{responses.cue},'UniformOutput',false)));
     summ.FA(1+i_con) = sum(cell2mat(cellfun(@(x,y) strcmpi(x,'FA') & repmat((y==i_con),size(x)),...
-        {responses.event_response_type},{responses.cue},'UniformOutput',false)));
+        {responses.button_presses_type},{responses.cue},'UniformOutput',false)));
     summ.RT_mean(1+i_con) = nanmean(cell2mat(arrayfun(@(x,y) x(y),...
         cell2mat({responses.event_response_RT}), ... % reaction times for
         cell2mat(cellfun(@(x,y) strcmpi(x,'hit')& repmat((y==i_con),size(x)),...
@@ -60,8 +60,8 @@ quadshift = [p.scr_res(1)*(1/4) p.scr_res(2)*(1/4); p.scr_res(1)*(3/4) p.scr_res
 % output to screen display 1
 t.textin = {...
     'All:                  ';...
-    sprintf('RDK1 [%1.02f %1.02f %1.02f]:',RDK.RDK(1).col(1,1:3));
-    sprintf('RDK2 [%1.02f %1.02f %1.02f]:',RDK.RDK(2).col(1,1:3))};
+    sprintf('RDK1 cued [%1.02f %1.02f %1.02f]:',RDK.RDK(1).col(1,1:3));
+    sprintf('RDK2 cued [%1.02f %1.02f %1.02f]:',RDK.RDK(2).col(1,1:3))};
 for i_con = 1:numel(summ.hits)
     fprintf(1,...
         ['\n%s Hitrate: %06.2f; Hits: %02.0f; Misses: %02.0f; CR: %02.0f; FA: [%02.0f %02.0f]; RT: M: %3.0f, Std: %3.0f ms'],...
